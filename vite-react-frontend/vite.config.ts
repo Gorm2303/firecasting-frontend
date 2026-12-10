@@ -30,7 +30,12 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './src/setupTests.ts'
+    setupFiles: './src/setupTests.ts',
+    // Node 25+ ships its own global localStorage, which shadows jsdom's and is
+    // undefined without --localstorage-file. Turn it off so tests use jsdom's.
+    poolOptions: {
+      forks: { execArgv: ['--no-experimental-webstorage'] }
+    }
   },
   resolve: {
     alias: {
